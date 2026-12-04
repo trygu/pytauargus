@@ -302,6 +302,9 @@ The project uses the legacy Tau-Argus 4.1 batch grammar and file formats as
 references. It does not guarantee complete feature compatibility or identical
 suppression patterns. HiGHS can choose different secondary suppressions from
 the legacy CPLEX backend. WRITETABLE types 6 (JJ) and 7 (CKM) are not implemented.
+Solver time limits count monotonic wall-clock time on every OS. A modular
+(MOD) run truncated by its per-subtable max-time limit logs a warning and
+returns the best suppression pattern found so far.
 
 See [compatibility and validation](https://github.com/trygu/pytauargus/blob/master/docs/compatibility.md)
 for method support, regression coverage, legacy comparisons and operational limits.

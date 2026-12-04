@@ -28,7 +28,12 @@ constraints. `TableResult.safe()` masks cells; it does not run the audit.
 Run independent jobs in separate processes and working/output directories.
 The native solver retains process-global state, and concurrent engine calls in
 the same process are not validated. OPT/MOD limits are in minutes (`0`: no
-limit); the positive-limit tests do not cover deadline expiry or partial results.
+limit). The limit is measured in monotonic wall-clock time on every OS. A
+modular (MOD) run that was cut off by the per-subtable limit logs a warning
+that names the number of affected subtables; the returned suppression pattern
+is the best found so far, so raise the max-time value in the `MOD(...)`
+suppress string if truncation was unintended. The warning is unit-tested with
+a stubbed binding; no test drives a real deadline expiry.
 
 See [Compatibility and validation](https://github.com/trygu/tauargus-engine#compatibility-and-validation)
 for the project scope and the distinction between diagnostics and publication.
