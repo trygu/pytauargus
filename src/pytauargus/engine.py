@@ -1445,6 +1445,16 @@ class Engine:
             if ok > 0:
                 raise SolverError(
                     f"AHiTaS failed: {self._hitas.error_string(ok)}", code=ok)
+            limited = self._hitas.time_limited_solves()
+            if limited:
+                logger.warning(
+                    "The modular (MOD) run hit its per-subtable max-time "
+                    "limit in %d subtable(s); the returned suppression "
+                    "pattern is the best found so far. If truncation was "
+                    "unintended, pass a larger max-time value in the "
+                    "MOD(...) suppress string.",
+                    limited,
+                )
             ok2, n = self._tau.set_secondary_hitas(tab)
             if not ok2:
                 raise BatchError(f"SetSecondaryHITAS failed for table {tab + 1}")

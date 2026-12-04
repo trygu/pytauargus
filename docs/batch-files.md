@@ -58,6 +58,15 @@ The grammar and parameters follow the legacy Tau-Argus 4.1 manual.
 Accepted grammar does not imply engine support. See
 [compatibility and validation](compatibility.md) for method and writer limits.
 
+## Time limits
+
+`MOD(TabNo,MaxTimePerSubtable,...)` and `OPT(TabNo,MaxTime,...)` bound the
+solver's running time in minutes; `0` disables the limit. The limit is
+measured in monotonic wall-clock time on every OS. When a modular run reaches
+the per-subtable limit, the engine logs a warning with the number of affected
+subtables and returns the best pattern found so far. Raise the max-time value
+in the `MOD(...)` suppress string if truncation was unintended.
+
 ## CLI commands
 
 Each invocation starts a new engine run. Batch-based commands, except
