@@ -301,7 +301,10 @@ jobs:
             -DCMAKE_INSTALL_PREFIX="$PREFIX" \
             -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ \
             -DCMAKE_SHARED_LINKER_FLAGS="-static-libstdc++ -static-libgcc -Wl,--exclude-libs,libstdc++.a -Wl,--exclude-libs,libsupc++.a -Wl,--exclude-libs,libgcc.a -Wl,--exclude-libs,libgcc_eh.a -Wl,--version-script=$GITHUB_WORKSPACE/highs/highs-export.vers"
-          cmake --build highs/build -j
+          # -j 2, not unlimited: HiGHS 1.16.1 compiles+links over the
+          # manylinux memory ceiling with unbounded parallelism (two
+          # SIGKILL/137 runs at the final link stage); 1.15.1 fit.
+          cmake --build highs/build -j 2
           cmake --install highs/build
           touch "$PREFIX/.done"
           echo "prefix=$PREFIX" >> "$GITHUB_OUTPUT"
